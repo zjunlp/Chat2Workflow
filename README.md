@@ -25,7 +25,7 @@
 ---
 
 ## 🔔 News
-
+- **[2026-11]** 🎉🎉🎉 Our paper "Chat2Workflow: A Benchmark for Generating Executable Visual Workflows with Natural Language" has been accepted to WSDM 2027.
 - **[2026-04]** We release a new paper: "[Chat2Workflow: A Benchmark for Generating Executable Visual Workflows with Natural Language](https://arxiv.org/abs/2604.19667)".
 
 
