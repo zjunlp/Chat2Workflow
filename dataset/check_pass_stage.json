@@ -1345,6 +1345,7 @@
     "Mermaid_2": {
         "input_var": ["code", "knowledge_url"],
         "output_var": [["mermaid_code", "mermaid_pic"],["mermaid_code", "mermaid_pic", "summary"]],
+        "output_var_index": {"test1": 1, "test2": 1, "test3": 1},
         "related_nodes": ["llm", "mermaid-converter", "if-else", "http-request", "code", "variable-aggregator", "iteration"],
         "test1":{
             "code": "",
@@ -1622,7 +1623,7 @@
         "related_nodes": ["llm"],
         "test1":{
             "source":{
-                "mime_type": "image/jpeg" ,
+                "mime_type": "image/png" ,
                 "value": "errornotebook_0001.png"
             },
             "ground_truth": "[{'question_text': '判断题 1：在描述路线时，参照点是不断变动的。','subject': '数学','question_type': '判断题','difficulty': '中等','answer': '√','user_answer': '×','explanation': '在描述长距离或多段路线时，通常每到达一个新的位置，该位置就会成为描述下一段路线的参照点，因此参照点是不断变动的。'},{'question_text': '判断题 4：因为 0.2 × 5 = 1，所以 0.2 和 5 互为倒数。','subject': '数学','question_type': '判断题','difficulty': '简单','answer': '√','user_answer': '×','explanation': '倒数的定义是乘积为 1 的两个数互为倒数。0.2 × 5 = 1 符合定义。'},{'question_text': '判断题 6：女生比男生少 1/5，那么男生比女生多 20%。','subject': '数学','question_type': '判断题','difficulty': '困难','answer': '×','user_answer': '√','explanation': '设男生为 1，则女生为 1 - 1/5 = 4/5。男生比女生多：(1 - 4/5) ÷ 4/5 = 1/5 ÷ 4/5 = 1/4 = 25%。题目说是 20%，故错误。'},{'question_text': '选择题 1：一种盐水的含盐率是 20%，盐与水的质量比是（ ）。 A. 1:4  B. 1:5  C. 1:6','subject': '数学','question_type': '单选题','difficulty': '中等','answer': 'A','user_answer': 'B','explanation': '含盐率 20% 意味着盐占 20，盐水总重 100。水 = 100 - 20 = 80。盐:水 = 20:80 = 1:4。'},{'question_text': '选择题 2：分数单位是 1/8 的最大真分数化成百分数是（ ）。 A. 12.5%  B. 62.5%  C. 87.5%','subject': '数学','question_type': '单选题','difficulty': '中等','answer': 'C','user_answer': 'A','explanation': '分数单位是 1/8 的最大真分数是 7/8。7 ÷ 8 = 0.875 = 87.5%。'}]"
@@ -1648,7 +1649,7 @@
         "related_nodes": ["llm"],
         "test1":{
             "source":{
-                "mime_type": "image/jpeg" ,
+                "mime_type": "image/png" ,
                 "value": "errornotebook_0001.png"
             }
         },
@@ -1691,6 +1692,7 @@
     "HomeworkGrading_2": {
         "input_var": ["homework", "subject_type"],
         "output_var": [["result"],["result","picture"]],
+        "output_var_index": {"test1": 1, "test2": 1, "test3": 0},
         "related_nodes": ["llm", "question-classifier", "markdown-exporter", "template-transform", "variable-aggregator"],
         "test1":{
             "homework":{
@@ -1787,6 +1789,7 @@
     "HTML_3": {
         "input_var": ["query"],
         "output_var": [["result"],["result","html"]],
+        "output_var_index": {"test1": 0, "test2": 1, "test3": 1},
         "related_nodes": ["llm", "markdown-exporter", "question-classifier", "variable-aggregator"],
         "test1":{
             "query": "你好，世界！",
@@ -1918,6 +1921,7 @@
     "Creation_2": {
         "input_var": ["instruction"],
         "output_var": [["topic", "target_length", "style", "target_audience", "production"],["production", "cover"]],
+        "output_var_index": {"test1": 1, "test2": 1, "test3": 0},
         "related_nodes": ["llm", "parameter-extractor", "iteration", "template-transform", "question-classifier", "text2image", "template-transform"],
         "test1":{
             "instruction": "Youth, Broken Sword, Floating Island, the Last Dragon, Oath"
@@ -1933,6 +1937,7 @@
     "Creation_3": {
         "input_var": ["instruction"],
         "output_var": [["production", "cover"], ["production", "cover", "style"]],
+        "output_var_index": {"test1": 0, "test2": 1, "test3": 1},
         "related_nodes": ["llm", "parameter-extractor", "question-classifier", "text2image", "template-transform", "http-request"],
         "test1":{
             "instruction": "Broken swords, red plum blossoms, snow-capped mountains, warm wine, grudges"
