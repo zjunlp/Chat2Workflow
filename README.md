@@ -182,6 +182,10 @@ bash bash_pass_stage.sh
 bash bash_resolve_stage.sh
 ```
 
+For workflows with multiple end nodes, `output_var_index` in `dataset/check_pass_stage.json` selects the expected `output_var` list for each test (zero-based). The resolve stage checks files on that branch only. In `dataset/check_resolve_stage.json`, use one extension for all tests or a map such as `{"test1": ".docx", "test2": ".pdf", "test3": ".docx"}` when the same output changes format.
+
+Run the file checks offline with `python -m unittest discover -s tests`.
+
 #### 4. Obtain the evaluation results.
 ```bash
 python statistics.py

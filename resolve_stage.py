@@ -5,6 +5,7 @@ import requests
 import argparse
 from time import sleep
 from llm_api import OpenAIAgent
+from resolve_outputs import validate_outputs
 
 
 def file_upload(user, api_key, file_name, mime_type, case_files_dir, port):
@@ -192,63 +193,22 @@ if __name__ == "__main__":
                     continue
 
 
-                # Step 2: Check whether the output result meets the requirements.
-                if item_name in outfile_check_list:
-                    for key, value in outfile_check_list[item_name].items():
-                        # Check one by one whether the generated files have been created successfully.
-
-                        # non-file
-                        if key not in output_dict:
-                            item[test_key] = False
-                            print(f"{item['task']}_round{item['round']}_{test_key} does not meet the requirements for file output, test failed")
-                            print(f"  - Processing {item['task']}_round{item['round']}_{test_key}... Done\n")
-                            break
-
-                        # single file
-                        if isinstance(output_dict[key], dict):
-                            if output_dict[key].get('extension', -1) == -1 or output_dict[key].get('extension', -1) != value:
-                                item[test_key] = False
-                                print(f"{item['task']}_round{item['round']}_{test_key} does not meet the requirements for file output, test failed")
-                                print(f"  - Processing {item['task']}_round{item['round']}_{test_key}... Done\n")
-                                break
-                        
-                        # multiple files
-                        elif isinstance(output_dict[key], list):
-                            for file_item in output_dict[key]:
-                                if file_item.get('extension', -1) == -1 or file_item.get('extension', -1) != value:
-                                    item[test_key] = False
-                                    print(f"{item['task']}_round{item['round']}_{test_key} does not meet the requirements for file output, test failed")
-                                    print(f"  - Processing {item['task']}_round{item['round']}_{test_key}... Done\n")
-                                    break
-                        else:
-                            item[test_key] = False
-                            print(f"{item['task']}_round{item['round']}_{test_key} does not meet the requirements for file output, test failed")
-                            print(f"  - Processing {item['task']}_round{item['round']}_{test_key}... Done\n")
-                            break
-                
-                if test_key in item and item[test_key] == False:
+                # Step 2: Check the expected outputs before judging the text.
+                provide_to_llm = validate_outputs(
+                    output_dict, task_dict, outfile_check_list.get(item_name, {}), test_key
+                )
+                if provide_to_llm is None:
+                    item[test_key] = False
+                    print(f"{item['task']}_round{item['round']}_{test_key} has invalid outputs, test failed")
                     continue
 
-                item[test_key] = True
-                
-                # LLM Evaluation
-
-                ## Find all non-file parts of the output
-                provide_to_llm = []
-
-                for key, value in output_dict.items():
-                    if item_name in outfile_check_list and key in outfile_check_list[item_name]:
-                        continue
-                    
-                    provide_to_llm.append([key,value])
-                
-                if len(provide_to_llm) == 0:
+                if not provide_to_llm:
                     item[test_key] = True
                     print(f"{item['task']}_round{item['round']}_{test_key} has no other output apart from files, test passed")
                     print(f"  - Processing {item['task']}_round{item['round']}_{test_key}... Done\n")
                     continue
 
-                output_text = "\n".join([f"{item[0]}: {item[1]}" for item in provide_to_llm])
+                output_text = "\n".join(f"{key}: {value}" for key, value in provide_to_llm.items())
 
 
                 ## Find all non-file parts of the input

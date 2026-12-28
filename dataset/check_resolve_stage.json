@@ -55,10 +55,10 @@
         "best_resumes" : ".pdf"
     },
     "MeetingSummary_1":{
-        "file" : ".md"
+        "file": ".pdf"
     },
     "MeetingSummary_2":{
-        "file" : ".docx"
+        "file": {"test1": ".docx", "test2": ".pdf", "test3": ".docx"}
     },
     "Mermaid_1":{
         "mermaid_pic": ".png"
@@ -93,6 +93,9 @@
         "html": ".html"
     },
     "HTML_2":{
+        "html": ".html"
+    },
+    "HTML_3":{
         "html": ".html"
     },
     "LogoSVG_1":{
